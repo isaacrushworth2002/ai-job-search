@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+  INTERVIEW CHEAT SHEET TEMPLATE
+  ==============================
+  A single-screen, zero-scroll glance layer for use DURING a live interview,
+  shown on a second monitor. Built by /cheatsheet. See .claude/commands/cheatsheet.md
+  for the process, the density budget, and the mandatory fit verification.
+
+  This is NOT a prep document. It is what you glance at when you have lost your
+  thread and have two seconds to find the next thing to say. Everything on it must
+  be findable without reading.
+
+  HOW TO USE THIS FILE
+  --------------------
+  1. Copy to documents/interviews/<company>_<stage>_<topic>.html
+  2. Set the header: company, one-line context, and the 4 zone names in .spine
+  3. Replace the four .col blocks. Zone names must match the .spine chips exactly.
+  4. Obey the density budget in /cheatsheet Step 4. Cards are capped for a reason.
+  5. Verify fit by MEASUREMENT (/cheatsheet Step 5). Never ship on "looks fine".
+
+  CARD CLASSES
+  ------------
+  .card          default
+  .card.hot      orange, high-alert — the thing to look at when lost. Max 2 per column.
+  .card.script   blue — a verbatim sentence to say out loud. Wrap the text in <div class="say">.
+
+  SIZING
+  ------
+  Tuned for 3440x1440 at 4 columns. For other resolutions see the sizing table in
+  /cheatsheet Step 4; the body font floor is 18px and is not negotiable.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{COMPANY}} — {{TOPIC}}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{
+    background:#0d1117;color:#e6edf3;
+    font:19px/1.45 "Inter","Segoe UI",system-ui,sans-serif;
+    padding:8px 12px 6px;
+  }
+
+  /* ---------- header ---------- */
+  .top{display:flex;align-items:center;gap:20px;border-bottom:2px solid #30363d;padding-bottom:6px;margin-bottom:9px}
+  h1{font-size:25px;color:#fff;letter-spacing:.4px;white-space:nowrap;font-weight:700}
+  .meta{font-size:16.5px;color:#8b949e}
+  .spine{margin-left:auto;display:flex;gap:7px}
+  .beat{font-size:16.5px;font-weight:600;color:#adbac7;background:#161b22;border:1px solid #30363d;border-radius:20px;padding:2px 13px;white-space:nowrap}
+  .beat i{font-style:normal;color:#58a6ff;font-weight:700;margin-right:5px}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;height:calc(100vh - 56px)}
+  .col{display:flex;flex-direction:column;gap:9px;min-height:0;overflow:hidden}
+
+  .zone{font-size:21px;font-weight:700;letter-spacing:.5px;color:#fff;display:flex;align-items:center;gap:9px;padding:2px 0 1px}
+  .zone .n{font-size:26px;font-weight:800;line-height:1}
+  .z1 .n{color:#58a6ff}.z2 .n{color:#56d364}.z3 .n{color:#f0883e}.z4 .n{color:#bc8cff}
+  .zone .tail{margin-left:auto;font-size:14px;font-weight:500;color:#6e7681;letter-spacing:0}
+
+  .card{border:1px solid #30363d;border-left:3px solid #30363d;border-radius:5px;padding:7px 11px 9px;background:#11161d}
+  .card h2{font-size:16.5px;text-transform:uppercase;letter-spacing:.8px;color:#8b949e;margin-bottom:5px;font-weight:700}
+  .z1 .card{border-left-color:#1f6feb}
+  .z2 .card{border-left-color:#2ea043}
+  .z3 .card{border-left-color:#db6d28}
+  .z4 .card{border-left-color:#8957e5}
+  .hot{background:#1a1210;border-color:#8b3a1a;border-left-color:#f0883e}
+  .hot h2{color:#f0883e}
+  .script{background:#0d1b26;border-color:#1f4d70;border-left-color:#58a6ff}
+  .script .say{color:#9ecbff;font-style:italic;font-size:19px}
+
+  ul{list-style:none}
+  li{padding-left:15px;position:relative;margin-bottom:4px}
+  li::before{content:"▪";position:absolute;left:0;color:#4c5560;font-size:14px;top:-1px}
+  ol{padding-left:23px}
+  ol li{padding-left:2px;margin-bottom:3px}
+  ol li::before{content:none}
+  ol li::marker{color:#f0883e;font-weight:700}
+  b{color:#fff;font-weight:700}
+  em{color:#f0883e;font-style:normal;font-weight:700}
+  code{font-family:"Cascadia Mono",Consolas,monospace;font-size:16.5px;color:#7ee787}
+  .q{color:#ffd479}
+
+  table{width:100%;border-collapse:collapse;font-size:17.5px}
+  td{padding:3px 5px 3px 0;border-bottom:1px solid #1c2229;vertical-align:top}
+  td:first-child{color:#8b949e;white-space:nowrap;padding-right:9px;font-weight:600}
+  tr:last-child td{border-bottom:none}
+
+  .mono{font-family:"Cascadia Mono",Consolas,monospace;font-size:16px;line-height:1.45;white-space:pre;color:#adbac7}
+  .mono .t{color:#ffa657;font-weight:700}
+  .mono .c{color:#6e7681}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>{{COMPANY}} · {{INTERVIEW TOPIC}}</h1>
+  <div class="meta">{{one line: what they do · team size · stack they named}}</div>
+  <div class="spine">
+    <span class="beat"><i>1</i>{{ZONE 1}}</span>
+    <span class="beat"><i>2</i>{{ZONE 2}}</span>
+    <span class="beat"><i>3</i>{{ZONE 3}}</span>
+    <span class="beat"><i>4</i>{{ZONE 4}}</span>
+  </div>
+</div>
+
+<div class="grid">
+
+<!-- =================== ZONE 1: OPEN =================== -->
+<!-- Always: the ordered spine, the questions to ask first, a verbatim
+     assumption script, and an "if you freeze" card. -->
+<div class="col z1">
+  <div class="zone z1"><span class="n">1</span> {{ZONE 1}} <span class="tail">{{when}}</span></div>
+
+  <div class="card hot">
+    <h2>Do this in order</h2>
+    <ol>
+      <li>{{first move}}</li>
+      <li>{{second move}}</li>
+      <li>{{third move}}</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Ask these first</h2>
+    <ul>
+      <li>{{clarifying question}}</li>
+    </ul>
+  </div>
+
+  <div class="card script">
+    <h2>Then say this and move</h2>
+    <div class="say">"{{verbatim sentence stating the assumptions, ending with an invitation to correct}}"</div>
+  </div>
+
+  <div class="card hot">
+    <h2>If you freeze</h2>
+    <ul>
+      <li><b>{{the universal fallback for this domain}}</b></li>
+      <li>Land a point, then check in: "deeper, or move on?"</li>
+      <li>"I don't know, here's how I'd find out" beats bluffing.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== ZONE 2 =================== -->
+<div class="col z2">
+  <div class="zone z2"><span class="n">2</span> {{ZONE 2}} <span class="tail">{{cue}}</span></div>
+  <div class="card">
+    <h2>{{card}}</h2>
+    <ul><li>{{point}}</li></ul>
+  </div>
+</div>
+
+<!-- =================== ZONE 3: THE PREDICTED DEEP DIVE =================== -->
+<!-- The single most likely deep-dive topic gets the most space on the sheet.
+     Include a "say the words right" terminology table whenever the topic has
+     jargon the candidate is shaky on — that table is what stops a good engineer
+     sounding like they only read about it that morning. -->
+<div class="col z3">
+  <div class="zone z3"><span class="n">3</span> {{ZONE 3}} <span class="tail">expect most of the interview here</span></div>
+
+  <div class="card hot">
+    <h2>{{topic}} in one breath</h2>
+    <ul>
+      <li>{{the plain-English explanation, said the way you would say it aloud}}</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Say the words right</h2>
+    <table>
+      <tr><td>{{term}}</td><td>{{one-line definition in your own words}}</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- =================== ZONE 4: PROVE IT + SELL =================== -->
+<!-- Always ends with the candidate's own evidence and the questions to ask them. -->
+<div class="col z4">
+  <div class="zone z4"><span class="n">4</span> {{ZONE 4}} <span class="tail">don't wait to be asked</span></div>
+
+  <div class="card">
+    <h2>Your evidence — work it in</h2>
+    <ul>
+      <li><b>{{achievement}}</b> — {{why it maps onto this exact problem}}</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Ask them</h2>
+    <ul>
+      <li class="q">{{question}}</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy this file to config.json (gitignored) and paste your free API keys. Missing keys cause that channel to be skipped, not fail.",
+  "adzuna": {
+    "_get_key_at": "https://developer.adzuna.com",
+    "app_id": "",
+    "app_key": ""
+  },
+  "reed": {
+    "_get_key_at": "https://www.reed.co.uk/developers",
+    "api_key": ""
+  }
+}

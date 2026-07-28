@@ -66,3 +66,13 @@ The user may also ask for individual steps without the full workflow:
 - "Write a cover letter for [role] at [company]" - Step 3 only
 - "Help me prepare for an interview at [company]" - Step 4 only
 - "What jobs should I look for?" - Career strategy discussion using profile + evaluation framework
+
+## Responding to a defect: fix the skill, never the output
+
+When a process problem is found, the fix goes into `.claude/commands/*.md` or `.claude/skills/**`, not into the current chat's behaviour. A fix that lives in one conversation dies at the end of the turn and does not scale to 100+ applications.
+
+**Never hand-edit a generated CV or answer to fix a real error.** Miscategorised sections, wrong content, factual mistakes, large blank gaps: none of these are fixed by hand. They should not have been produced, and patching one output hides the defect instead of removing it. Correct response: work out why the flow produced it, fix the skill or tooling so it cannot recur, then re-run the full flow cold. Manual edits are only for tiny tweaks Isaac explicitly approves.
+
+Validate a skill fix by cold-running the real workflow on a fresh role with a fresh agent that reads only the skill file, so you are testing the skill rather than your own context.
+
+**Keep rules where they belong.** `CLAUDE.md` stays small and points to the owning file. Anything specific to a step of the process goes in that step's file: selection criteria in `04-job-evaluation.md`, facts about Isaac in `01-candidate-profile.md`, prose and claim-handling in `03-writing-style.md`, CV structure in `05-cv-templates.md`, pipeline mechanics in `apply.md` / `apply-batch.md`. Do not dump cross-cutting prose into `CLAUDE.md` because it is convenient.

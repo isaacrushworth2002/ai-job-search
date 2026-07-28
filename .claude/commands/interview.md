@@ -80,6 +80,12 @@ Save the pack to `documents/applications/<company>_<role>/interview_prep_<stage>
 
 ---
 
+### 7. Offer the cheat sheet
+
+The prep pack is what the user reads beforehand. For a technical, case or system-design round they also want the **glance layer** — a single-screen, zero-scroll reference for the second monitor, built by `/cheatsheet <company>`. Offer it, and build it **when the interview is booked, not on the day**: its most valuable output is the study-gap list, which is worthless with ten minutes' notice.
+
+---
+
 ## Step 4: Offer a Mock Interview
 
 Ask if the user wants to practice. If yes, run the roleplay **in this conversation** following the Roleplay Guidelines in `07-interview-prep.md` exactly: warm-up first, then role-specific technical questions, 1-2 behavioral questions tied to the posting's competencies, and one tough question or curveball. After each answer, give brief feedback - what worked, what to sharpen, and which STAR example from the pack would have served better.

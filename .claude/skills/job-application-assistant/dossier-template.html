@@ -1,0 +1,54 @@
+<!-- DOSSIER TEMPLATE. /apply and /apply-batch fill in the {{PLACEHOLDER}} fields and write the result to the per-role dossier file. Do NOT hand-author bespoke HTML; just replace the placeholders. Keep it simple. -->
+<title>{{COMPANY}}: {{ROLE}}</title>
+<style>
+  :root{ --ink:#1c1e22; --soft:#555; --line:#e2e0da; --accent:#136a61; --bg:#fbfaf8; --card:#fff; }
+  @media (prefers-color-scheme:dark){ :root{ --ink:#e9e7e2; --soft:#a9a7a2; --line:#2c2e33; --accent:#4fc2b4; --bg:#141517; --card:#1b1d21; } }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap{ max-width:760px; margin:0 auto; padding:32px 22px; }
+  h1{ font-size:26px; margin:0 0 4px; }
+  h1 small{ color:var(--soft); font-weight:400; font-size:16px; }
+  h2{ font-size:15px; text-transform:uppercase; letter-spacing:.05em; color:var(--accent); margin:30px 0 10px; }
+  a{ color:var(--accent); }
+  .apply{ display:inline-block; margin:10px 0 4px; padding:9px 16px; background:var(--accent); color:#fff; text-decoration:none; border-radius:7px; font-weight:600; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
+  .spec{ white-space:pre-wrap; color:var(--soft); font-size:14.5px; }
+  .qa{ border-top:1px solid var(--line); padding:14px 0; }
+  .qa:first-child{ border-top:none; }
+  .q{ font-weight:600; margin:0 0 6px; }
+  .a{ color:var(--soft); margin:0; white-space:pre-wrap; }
+  .muted{ color:var(--soft); font-size:14px; }
+  .cv h3{ font-size:13px; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; margin:16px 0 6px; }
+  .cv .n{ font-weight:700; font-size:19px; color:var(--ink); }
+  .cv .c{ color:var(--soft); font-size:12.5px; margin:2px 0 12px; }
+  .cv p{ margin:0 0 8px; font-size:13.5px; color:var(--soft); }
+  .cv ul{ margin:0; padding-left:18px; } .cv li{ font-size:13px; color:var(--soft); margin:5px 0; }
+  .cv b{ color:var(--ink); }
+</style>
+<div class="wrap">
+  <h1>{{ROLE}} <small>at {{COMPANY}}</small></h1>
+  <p class="muted">{{LOCATION}}</p>
+  <a class="apply" href="{{APPLY_URL}}" target="_blank" rel="noopener">Open application ↗</a>
+
+  <h2>Job spec</h2>
+  <div class="card spec">{{JOB_SPEC}}</div>
+
+  <h2>CV</h2>
+  <p class="muted" style="margin:0 0 10px">Upload <b>{{CV_FILENAME}}</b> when you apply (<code>{{CV_PATH}}</code>). Full text is below so you can read it against the spec on this page.</p>
+  <div class="card cv">{{CV_TEXT}}</div>
+
+  <h2>Application questions</h2>
+  <div class="card">{{QUESTIONS_AND_ANSWERS}}</div>
+
+  <h2>Form fields</h2>
+  <div class="card">{{FORM_FIELDS}}</div>
+</div>
+
+<!--
+FILL-IN NOTES for the skill:
+- {{JOB_SPEC}}: paste the posting's role description + requirements text VERBATIM, exactly as fetched from the ATS (the descriptionPlain field). Word for word. Do NOT summarise, reword, restructure, or "clean up" - the whole point is the user verifies the CV against the real posting, not an interpretation. HTML-escape &, <, >; newlines are preserved by white-space:pre-wrap. Skip only the generic company-boilerplate/benefits if you want, but everything you include must be the posting's own words.
+- {{CV_PATH}}: relative path to the compiled CV, e.g. cv/main_<company>.pdf. {{CV_FILENAME}}: e.g. main_<company>.pdf.
+- {{QUESTIONS_AND_ANSWERS}}: if the form has free-text questions, output one block per question:
+    <div class="qa"><p class="q">QUESTION TEXT</p><p class="a">DRAFTED ANSWER</p></div>
+  If the form is CV-only, output: <p class="muted">CV only — this form has no written questions. (Check the live form to confirm.)</p>
+- {{FORM_FIELDS}}: the non-question fields the application form actually asks for, so Isaac has them ready and isn't caught out. List every required/optional field: LinkedIn URL, GitHub URL, visa sponsorship, notice period, work authorisation, portfolio/website, etc. The ATS posting API does NOT expose form fields, so LOAD THE LIVE APPLICATION FORM (the /application page, via Claude in Chrome if needed) to see what it requires; if you cannot, say so and list the usual fields to check. Mark any REQUIRED field that Isaac's profile can't cleanly satisfy (e.g. a required GitHub when his is thin).
+-->

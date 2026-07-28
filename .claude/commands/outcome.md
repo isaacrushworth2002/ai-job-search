@@ -91,6 +91,44 @@ Update the matched row's `status` column (e.g. `applied` → `interview` → `of
 
 ---
 
+## Step 4.5: Record it in the single source of truth (`job_scraper/jobs.db`)
+
+There is now **one** store. `job_scraper/jobs.db` (SQLite) holds both job state and applications; `job_search_tracker.csv` and `job_scraper/jobs.json` are **derived exports**. So recording an application and de-listing the job is a single atomic command, not a sync between two files that can drift apart.
+
+**Every job has a stable internal id, `job_id`, of the form `J0926`. USE IT.** The legacy `key` is source-derived and comes in four incompatible shapes (bare LinkedIn numeric ids, full URLs, `ats-` slugs, and other), so it is a primary key but not an identifier. `job_id` is short, unique and stable, and is accepted anywhere a key is. Find it with `python tools/jobs.py select ...`, or `get`, or straight from the DB.
+
+**For a newly submitted application:**
+```bash
+python tools/jobs.py applied --job-id J0926 --company "<Company>" --role "<Role>" \
+  --sector "<sector>" --channel "<channel>" --cv_file "<cv/main_x.tex>" --source "<posting url>"
+```
+That inserts the `applications` row **and** sets the job to `status='applied'`, clearing any `drafting`/`drafted` claim, in one transaction.
+
+**`applied` now FAILS LOUDLY (exit 1, nothing written) if it cannot bind to exactly one job row.** Without `--job-id` it resolves on the normalised company name (`company_norm`: lowercase, alphanumerics only, so "Carbon Chain" / "CarbonChain" / "carbon-chain" all match), optionally narrowed by `--role`. If that lands on **zero** rows or on **more than one**, it refuses and prints the candidate `job_id`s. Pass `--job-id` to disambiguate. **Do not work around an error by dropping the binding.**
+
+**`job_delisted: false` is a FAILURE, not an acceptable outcome.** An application recorded without binding leaves the job stuck at `drafted`: still claimed, never de-listed, and **not blocking its company under the one-live-application-per-company rule**, while the CLI reports success. If you see it, stop and fix the binding.
+
+*Failure this prevents (2026-07-22).* `applied --company "CarbonChain"` matched with `LIKE '%CarbonChain%'` against a row whose company is "Carbon Chain". No match, `job_key` silently NULL, exit 0, and the Product Engineer row sat claimed after the application had actually gone in. The previous wording of this very step told the agent that `job_delisted: false` was "fine", so nothing flagged it. Isaac caught it by eye.
+
+**`--unlinked` is the only legitimate way to record an application with no job row** (a role that was genuinely never scraped into the DB). It is an explicit choice, never a fallback for an error you did not read.
+
+**For a status transition on an existing application** (applied → interview → offer → hired/rejected), update the `applications` row's `status` and append a dated note. If the resolution also ends the job's life (rejected, withdrawn), set the job row too:
+```bash
+python tools/jobs.py set-status <job_id> rejected --note "rejected <date>"   # e.g. J0926
+```
+Do not overwrite an existing terminal status with something less specific.
+
+**Then regenerate the exports** so the human-readable files match the DB:
+```bash
+python tools/jobs.py export --csv job_search_tracker.csv
+```
+
+Never hand-edit `job_search_tracker.csv` or `job_scraper/jobs.json` — a manual edit is silently discarded by the next export. This step is idempotent: re-running it on an already-recorded application changes nothing material.
+
+*(This replaces the old two-file sync, whose whole purpose was stopping applied roles resurfacing as `ranked` candidates because the tracker and jobs.json disagreed. With one store they cannot disagree.)*
+
+---
+
 ## Step 5: Calibration Handoff
 
 Count the `outcome.md` files under `documents/applications/` with a **final** status (not `in_progress`).
@@ -110,6 +148,7 @@ Summarize what was recorded:
 > - `documents/applications/<company>_<role>/outcome.md` - status: <status>, <what changed>
 > - Archived: <which of cv_draft.tex / cover_letter.tex / job_posting.md were copied or fetched, and which were skipped and why>
 > - Tracker: status → <new status>
+> - Canonical jobs list (`jobs.json`): entry `<key>` status → <applied/…>, or "no matching entry (not synced)"
 >
 > [Calibration suggestion from Step 5, if triggered]
 
@@ -121,7 +160,8 @@ If the update recorded an upcoming or newly scheduled interview stage, also sugg
 
 ## Important Rules
 
-1. **Write data, don't interpret it.** The archive and tracker are the outputs; calibration belongs to `/setup`. This command never edits profile or framework files.
+1. **Write data, don't interpret it.** The archive, tracker, and canonical jobs list are the outputs; calibration belongs to `/setup`. This command never edits profile or framework files.
+1a. **Keep both lists in sync.** Every status change writes to `job_search_tracker.csv` (Step 4) **and** `job_scraper/jobs.json` (Step 4.5). Updating one but not the other is the defect that makes applied roles resurface as candidates.
 2. **The archived version is the submitted version.** Existing files in the application folder are never overwritten by fresher drafts.
 3. **Never fabricate.** A dead posting URL gets a user-pasted copy or an explicit "unavailable" stub, not a reconstruction. Feedback is recorded as the user reports it.
 4. **Stay schema-compatible.** `outcome.md` follows the format in `documents/README.md` exactly (`in_progress` is the one addition, for open applications); the tracker keeps its columns.

@@ -138,7 +138,9 @@ Example entry format:
 - [Official Kubernetes Docs: Concepts](https://kubernetes.io/docs/concepts/) — use as reference once you have the basics
 - [The Kubernetes Book – Nigel Poulton](https://leanpub.com/the-kubernetes-book) — concise, updated annually
 
-Study direction: You already know Docker and containerisation — skip Chapter 1 on containers. Start at Pod scheduling and work through Services and Deployments. Focus on manifests and `kubectl` fluency before touching Helm.
+Study direction: Do NOT skip the containers chapter. The only container exposure here is a docker-compose bootstrap for local dev, which does not cover images, layers, registries or networking — start from Chapter 1, then Pod scheduling, Services and Deployments. Focus on manifests and `kubectl` fluency before touching Helm.
+
+**Worked example of the trap this illustrates:** the earlier version of this line said "You already know Docker and containerisation — skip Chapter 1." It was inferred from a single `docker-compose` mention in the profile and was wrong; the candidate had not heard of Kubernetes at all. **Never infer breadth of a skill from one narrow artifact.** When the profile evidence for a skill is a single line, treat that line as the whole extent of the skill, and say so.
 ```
 
 ## Step 7: Suggest Study Order
